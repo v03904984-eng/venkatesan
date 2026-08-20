@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Analytics - DEVSEEDLOGIC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-chart-line fs-4 text-primary"></i>
+            <h3>DEVSEEDLOGIC</h3>
+        </div>
+        <ul class="list-unstyled components">
+            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="keyword-research.html"><i class="fa-solid fa-magnifying-glass-chart"></i> Keyword Research</a></li>
+            <li><a href="seo-audit.html"><i class="fa-solid fa-stethoscope"></i> SEO Audit</a></li>
+            <li><a href="google-ads.html"><i class="fa-brands fa-google"></i> Google Ads</a></li>
+            <li class="active"><a href="traffic-analytics.html"><i class="fa-solid fa-chart-pie"></i> Traffic Analytics</a></li>
+            <li><a href="conversion-tracking.html"><i class="fa-solid fa-filter"></i> Conversion Tracking</a></li>
+            <li><a href="ai-optimizer.html"><i class="fa-solid fa-robot"></i> AI Optimizer</a></li>
+            <li><a href="reports.html"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li class="mt-4"><a href="#" id="logoutBtn" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    <div id="content">
+        <nav class="top-navbar">
+            <div class="d-flex align-items-center">
+                <button id="sidebarCollapse" class="nav-icon me-3"><i class="fa-solid fa-bars"></i></button>
+            </div>
+            <div class="navbar-nav">
+                <button id="themeToggleBtn" class="nav-icon"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </nav>
+
+        <div class="container-fluid p-4">
+            <h2 class="fw-bold mb-4">Traffic Analytics</h2>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <div class="kpi-icon bg-primary-grad"><i class="fa-solid fa-earth-americas"></i></div>
+                        <div>
+                            <p class="text-muted mb-1 small fw-bold">Total Sessions</p>
+                            <h3 class="fw-bold mb-0" id="tr-total">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <div class="kpi-icon bg-success-grad"><i class="fa-solid fa-user-plus"></i></div>
+                        <div>
+                            <p class="text-muted mb-1 small fw-bold">New Users</p>
+                            <h3 class="fw-bold mb-0" id="tr-new">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <div class="kpi-icon bg-warning-grad"><i class="fa-solid fa-person-walking-arrow-loop-left"></i></div>
+                        <div>
+                            <p class="text-muted mb-1 small fw-bold">Bounce Rate</p>
+                            <h3 class="fw-bold mb-0" id="tr-bounce">42.5%</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <div class="kpi-icon bg-info-grad"><i class="fa-regular fa-clock"></i></div>
+                        <div>
+                            <p class="text-muted mb-1 small fw-bold">Avg Session</p>
+                            <h3 class="fw-bold mb-0" id="tr-dur">02:15</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="chart-container">
+                        <h5 class="fw-bold mb-3">Traffic Sources (30 Days)</h5>
+                        <canvas id="trafficSourceChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="chart-container">
+                        <h5 class="fw-bold mb-3">Device Types</h5>
+                        <canvas id="deviceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="table-card h-100">
+                        <h5 class="fw-bold mb-3">Top Locations</h5>
+                        <table class="table table-sm">
+                            <thead><tr><th>City</th><th>Sessions</th><th>% Total</th></tr></thead>
+                            <tbody id="locationTableBody">
+                                <!-- JS Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="chart-container mb-0">
+                        <h5 class="fw-bold mb-3">Acquisition Overview</h5>
+                        <canvas id="acquisitionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/app.js"></script>
+<script src="js/traffic.js"></script>
+</body>
+</html>

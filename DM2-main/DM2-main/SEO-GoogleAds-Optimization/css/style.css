@@ -1,0 +1,254 @@
+/* CSS Variables for Themes */
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --success-color: #4cc9f0;
+    --danger-color: #f72585;
+    --warning-color: #f8961e;
+    --info-color: #4895ef;
+    --light-bg: #f8f9fa;
+    --dark-bg: #212529;
+    --sidebar-bg: #ffffff;
+    --sidebar-text: #333333;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #e9ecef;
+    --header-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    --primary-color: #4895ef;
+    --secondary-color: #4cc9f0;
+    --success-color: #06d6a0;
+    --danger-color: #ef476f;
+    --warning-color: #ffd166;
+    --info-color: #118ab2;
+    --light-bg: #121212;
+    --dark-bg: #1e1e1e;
+    --sidebar-bg: #1e1e1e;
+    --sidebar-text: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --border-color: #333333;
+    --header-bg: #1e1e1e;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Auth Pages */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+.auth-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 400px;
+    color: var(--text-color);
+}
+
+/* Layout */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Sidebar */
+#sidebar {
+    min-width: 250px;
+    max-width: 250px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    transition: all 0.3s;
+    min-height: 100vh;
+    border-right: 1px solid var(--border-color);
+    position: fixed;
+    height: 100%;
+    z-index: 1000;
+}
+#sidebar.active {
+    margin-left: -250px;
+}
+#sidebar .sidebar-header {
+    padding: 20px;
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#sidebar .sidebar-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+#sidebar ul.components {
+    padding: 20px 0;
+}
+#sidebar ul li a {
+    padding: 12px 20px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    transition: 0.2s;
+}
+#sidebar ul li a:hover, #sidebar ul li.active > a {
+    color: var(--primary-color);
+    background: rgba(67, 97, 238, 0.05);
+    border-right: 4px solid var(--primary-color);
+}
+
+/* Page Content */
+#content {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    min-height: 100vh;
+    transition: all 0.3s;
+    background: var(--light-bg);
+}
+#content.active {
+    width: 100%;
+    margin-left: 0;
+}
+
+/* Top Navbar */
+.top-navbar {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.nav-icon {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* Cards & Dashboards */
+.kpi-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.2s;
+}
+.kpi-card:hover {
+    transform: translateY(-5px);
+}
+.kpi-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+}
+.bg-primary-grad { background: linear-gradient(135deg, #4361ee, #3a0ca3); }
+.bg-success-grad { background: linear-gradient(135deg, #4cc9f0, #4895ef); }
+.bg-warning-grad { background: linear-gradient(135deg, #f72585, #b5179e); }
+.bg-info-grad { background: linear-gradient(135deg, #4895ef, #4361ee); }
+
+.chart-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    position: relative;
+    height: 350px;
+}
+
+/* Tables */
+.table {
+    color: var(--text-color);
+}
+.table thead th {
+    border-bottom-color: var(--border-color);
+    background-color: var(--card-bg);
+}
+.table td {
+    border-color: var(--border-color);
+    vertical-align: middle;
+}
+.table-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Badges & Scores */
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 auto;
+    border: 10px solid var(--primary-color);
+}
+.score-good { border-color: var(--success-color); color: var(--success-color); }
+.score-avg { border-color: var(--warning-color); color: var(--warning-color); }
+.score-poor { border-color: var(--danger-color); color: var(--danger-color); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    #sidebar { margin-left: -250px; }
+    #sidebar.active { margin-left: 0; }
+    #content { width: 100%; margin-left: 0; }
+    #content.active { margin-left: 250px; }
+}
+
+/* Misc Utilities */
+.btn-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
+.text-primary { color: var(--primary-color) !important; }
+.form-control, .form-select {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+.form-control:focus, .form-select:focus {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--primary-color);
+}
